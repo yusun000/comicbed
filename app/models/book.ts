@@ -61,7 +61,8 @@ class BookFactory implements Book.Factory {
         return {
           title: () => {
             var name = unarchiver.archiveName();
-            return name === url && !(options && options.name) ? displayFilename(name) : name;
+            return (!name || name === url) && !(options && options.name)
+              ? displayFilename(url) : name;
           },
           close: () => { unarchiver.close(); },
           pages: () => pageCollection,
